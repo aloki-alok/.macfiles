@@ -193,6 +193,7 @@ in
     ".zshrc".source = link "zshrc";
     ".hushlogin".text = "";
     ".warp/settings.toml".source = link "warp/settings.toml";
+    "Library/Services/Open in Rex.workflow".source = link "rex/Open in Rex.workflow";
   };
 
   xdg.configFile = {

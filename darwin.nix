@@ -15,6 +15,12 @@
 
   # Values match what this Mac already had, so the first switch changes nothing.
   system.defaults = {
+    CustomUserPreferences."com.superlogical.rex" = {
+      "Workspace.terminalFontName" = "Hack Nerd Font Mono";
+      "Workspace.terminalFontPointSize" = 16.0;
+      "Workspace.terminalCursorStyle" = "block";
+      "Workspace.terminalSmoothScrolling" = false;
+    };
     CustomUserPreferences."com.knollsoft.Rectangle" = {
       launchOnLogin = true;
       alternateDefaultShortcuts = true;
@@ -107,6 +113,11 @@
       };
     };
     dock = {
+      persistent-apps = [
+        "/Applications/Slack.app"
+        "/Applications/Google Chrome.app"
+        "/Applications/Rex.app"
+      ];
       autohide = true;
       autohide-delay = 0.0;
       tilesize = 58;
@@ -188,6 +199,7 @@
       "android-platform-tools"
       "openmtp"
       # terminal
+      "rex-app"
       "iterm2"
       "warp"
       # desktop
