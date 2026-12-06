@@ -26,7 +26,16 @@ The configuration has two layers. Home Manager controls user tools and files. ni
 
 ## App configuration
 
-`config/` holds zsh, Neovim, Zed, Herdr, tmux, Warp, iTerm2, Starship, Atuin, bat, btop and Firefox configuration.
+`config/` holds zsh, Neovim, Zed, Herdr, tmux, Warp, iTerm2, Starship, Atuin, bat, btop and Firefox configuration. `config/rex/` holds the Finder workflow.
+
+| Rex setting | Owner |
+|---|---|
+| App, CLI and shell completions | `homebrew.casks` in `darwin.nix` |
+| Dock entry, font, cursor and scrolling | `system.defaults` in `darwin.nix` |
+| Finder's Open in Rex action | `home.file` in `home.nix`, linked from `config/rex/` |
+| Git's Delta side-by-side view | `programs.delta` in `home.nix` |
+| Agent skills and hooks | `rex skill setup`, outside this repo |
+| Sessions, connections and other app state | Rex, outside this repo |
 
 ## Live links and writable copies
 

@@ -43,8 +43,8 @@ export default defineConfig({
           { slug: 'structure' },
         ] },
         { label: 'Daily work', items: [
-          { slug: 'herdr' },
           { slug: 'terminal' },
+          { slug: 'herdr' },
           { slug: 'agents' },
         ] },
         { label: 'Keep it working', items: [

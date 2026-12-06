@@ -3,7 +3,7 @@ Rex → zsh → tools
     ╲ persistent sessions, tabs and panes
 ```
 
-# Use the shell and tmux
+# Use Rex and the shell
 
 Rex is the everyday terminal. Open it from the Dock, or select a folder in Finder and choose Quick Actions → Open in Rex. Rex manages persistent sessions, tabs and panes. Herdr, iTerm2 and tmux remain available.
 
@@ -13,6 +13,22 @@ macOS has no universal default-terminal preference. This setup provides the Dock
 
 The shell combines Starship, Atuin, fzf and zoxide.
 
+## Review side-by-side diffs
+
+Inside a Git repository, run:
+
+```sh
+git diff
+git diff --staged
+git show
+```
+
+Git opens these views through Delta, with old and new lines side by side. Use the arrow keys to scroll and `q` to close the pager. Delta's settings live in `programs.delta` in `home.nix`.
+
+Delta provides the diff view inside the terminal. Use `lg` for lazygit when you want to stage or commit changes.
+
+## Use shell shortcuts
+
 | Action | Command or key |
 |---|---|
 | Search shell history | Ctrl+R, through Atuin |
@@ -21,18 +37,28 @@ The shell combines Starship, Atuin, fzf and zoxide.
 | Jump to a known directory | `cd <part-of-name>`, through zoxide |
 | Browse files | `yazi` |
 | Review git changes | `lg`, an alias for lazygit |
+| Review a side-by-side diff | `git diff`, through Delta |
 | Open Neovim | `v` |
-| tmux session picker | Ctrl+B, then F |
-| tmux git popup | Ctrl+B, then G |
-| tmux splits | Ctrl+B, then vertical bar or minus |
-| tmux windows | Option+1–5 |
-| tmux pane focus | Option+H, J, K or L |
 
 zsh startup loads Home Manager session variables before the prompt and tools. Machine-only aliases belong in `~/.zshrc.local`.
 
 `direnv` and `nix-direnv` are enabled. A repository can declare its own development environment with `.envrc` and a flake. Review an `.envrc` before granting access.
 
+## Use tmux when needed
+
+Rex manages its own persistent sessions, tabs and panes. tmux remains available for workflows that use it.
+
 tmux comes from Homebrew because its plugins use `/opt/homebrew/bin`. Its selected status style is `config/tmux/status/b-pills.conf`. The other saved styles remain available there.
+
+| Action | Shortcut |
+|---|---|
+| Session picker | Ctrl+B, then F |
+| Git popup | Ctrl+B, then G |
+| Split panes | Ctrl+B, then vertical bar or minus |
+| Switch windows | Option+1–5 |
+| Focus a pane | Option+H, J, K or L |
+
+## Place windows with Rectangle
 
 Rectangle handles window placement through global Option shortcuts. Its installation and preferences live in `darwin.nix`, including launch at login and 8-point gaps.
 

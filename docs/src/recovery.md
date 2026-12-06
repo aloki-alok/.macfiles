@@ -20,6 +20,8 @@ Broken change → identify owner → restore source → apply → verify
 | Nix reports a new source file missing | Stage that file, then build again |
 | A home activation broke | Inspect `home-manager generations`, then use `home-manager switch --rollback` |
 | A system switch broke | Use `sudo darwin-rebuild switch --rollback` |
+| Finder's Open in Rex action is missing | Run `nh home switch`, then check Quick Actions on a selected folder |
+| Rex's font, cursor or Dock entry changed | Restore the relevant defaults in `darwin.nix`, then apply the system layer |
 | A Herdr panel change broke | Restore its source in `config/herdr`, then run `nh home switch` |
 | Firefox styling is absent | Open Firefox once, then run `nh home switch` |
 | A font is missing | Check its cask or licensed file, then apply the owning layer |

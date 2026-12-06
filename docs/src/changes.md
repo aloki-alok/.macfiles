@@ -20,9 +20,11 @@ Edit → stage new files → check → build → review → switch
    nix build .#darwinConfigurations.maccy.system
    ```
 
-5. Review the diff, then apply the changed layer:
+5. Review the side-by-side diff in Rex, then apply the changed layer:
 
    ```sh
+   git diff
+   git diff --staged
    nh home switch
    sudo darwin-rebuild switch --flake ~/.macfiles#maccy
    ```

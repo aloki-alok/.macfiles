@@ -2,6 +2,8 @@
 
 My Mac's apps, tools and settings. Home Manager owns user configuration. nix-darwin owns macOS settings and Homebrew.
 
+Rex is the everyday terminal, with persistent sessions, a Dock entry and Finder's **Open in Rex** action. Git uses Delta for side-by-side diffs. Herdr, iTerm2 and tmux remain available.
+
 ## Handbook
 
 [Read the Mac handbook](https://aloki-alok.github.io/.macfiles/) for setup, daily workflows, updates and recovery.
@@ -11,8 +13,8 @@ My Mac's apps, tools and settings. Home Manager owns user configuration. nix-dar
 | Set up another Mac | [Installation](docs/src/setup.md) |
 | Find the owning file | [Configuration map](docs/src/structure.md) |
 | Change tools or settings | [Changes and updates](docs/src/changes.md) |
-| Use terminal and agent layouts | [Herdr](docs/src/herdr.md) |
-| Find shell and tmux shortcuts | [Terminal workflow](docs/src/terminal.md) |
+| Use Rex, shell shortcuts and side-by-side diffs | [Terminal workflow](docs/src/terminal.md) |
+| Use the optional Herdr layouts | [Herdr](docs/src/herdr.md) |
 | Understand Kage and Kage Stack | [Agent tools](docs/src/agents.md) |
 | Undo a broken change | [Recovery](docs/src/recovery.md) |
 | Pick the next improvement | [Ideas worth trying](docs/src/ideas.md) |

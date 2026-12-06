@@ -1,5 +1,7 @@
 # Use Herdr
 
+Herdr is an optional workspace for the saved agent layouts. [Rex is the everyday terminal](terminal.md).
+
 Terminal mode shows task titles in the top bar. Agents mode shows those titles in the sidebar, grouped by status.
 
 ## Switch layouts and agents

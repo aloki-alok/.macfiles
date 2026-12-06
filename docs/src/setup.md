@@ -47,9 +47,11 @@ nix run --inputs-from ~/.macfiles home-manager -- switch --flake ~/.macfiles#ryu
 ## Connect the daily tools
 
 1. Create `~/.gitconfig.local` with your email and signing key. Import the private signing key through your existing secure process.
-2. Install Herdr through its [official installer](https://herdr.dev/download/), then open it.
+2. Open Rex from the Dock. The system layer installs the app, its CLI and shell completions.
 3. If you use Firefox, open it once and run `nh home switch` again.
 4. Follow [Kage and Kage Stack](agents.md) for their separate installations and private setup.
+
+Herdr is optional. Install it through its [official installer](https://herdr.dev/download/) if you want the [saved agent layouts](herdr.md).
 
 ## Verify the configuration
 
@@ -59,4 +61,13 @@ From the repo, run:
 nix flake check
 ```
 
-Open a fresh terminal and check the changed apps. The checks build the documentation and test Herdr's panel logic. They do not validate private credentials or restore app sessions.
+Open a fresh Rex terminal and check the CLI:
+
+```sh
+rex version
+rex skill status
+```
+
+Select a folder in Finder and choose Quick Actions → Open in Rex. The new shell should start in that folder. Inside a Git repository with changes, run `git diff` to check the side-by-side view.
+
+The Nix checks build the documentation and test Herdr's panel logic. They do not validate private credentials or restore app sessions.
