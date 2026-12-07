@@ -1,4 +1,4 @@
-# Who owns each setting
+# Configuration
 
 The configuration has two layers. Home Manager controls user tools and files. nix-darwin controls macOS preferences and Homebrew apps.
 
@@ -44,6 +44,8 @@ Most configuration uses live links. An app can therefore write an edit back into
 ## Package inventories
 
 The complete package inventory is in [home.nix](https://github.com/aloki-alok/.macfiles/blob/main/home.nix) and [darwin.nix](https://github.com/aloki-alok/.macfiles/blob/main/darwin.nix). Those files remain the source of truth.
+
+[Browse every tracked file](/.macfiles/files.html) for the Nix sources, app settings, fonts, guides and publishing files.
 
 ## Private configuration
 

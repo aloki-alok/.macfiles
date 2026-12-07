@@ -2,17 +2,7 @@ name: Publish handbook
 
 on:
   push:
-    paths:
-      - docs/**
-      - flake.nix
-      - flake.lock
-      - .github/workflows/docs.yml
   pull_request:
-    paths:
-      - docs/**
-      - flake.nix
-      - flake.lock
-      - .github/workflows/docs.yml
   workflow_dispatch:
 
 permissions:

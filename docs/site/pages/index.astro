@@ -1,0 +1,26 @@
+---
+import { getEntry, render } from 'astro:content';
+import Handbook from '../layouts/Handbook.astro';
+import { guides } from '../navigation.mjs';
+import { base } from '../handbook-data.mjs';
+
+const entry = await getEntry('docs', 'index');
+if (!entry) throw new Error('Missing home guide');
+const { Content } = await render(entry);
+const primary = ['setup', 'terminal', 'structure', 'recovery'].map(id => guides.find(guide => guide.id === id));
+const more = guides.filter(guide => !['index', ...primary.map(guide => guide.id)].includes(guide.id));
+---
+<Handbook id="index" title={entry.data.title} description={entry.data.description}>
+  <span id="start-here"></span><span id="work-in-this-setup"></span>
+  <div class="home-board">
+    <div class="guide-index" id="guides"><div class="index-heading"><span>The handbook</span><span>Start where you need</span></div>
+      <nav class="task-paths" aria-label="Start here">{primary.map((guide, index) => <a href={guide.url}><span class="path-number">{String(index + 1).padStart(2, '0')}</span><span><strong>{guide.title}</strong><small>{guide.summary}</small></span><span class="path-arrow" aria-hidden="true">→</span></a>)}</nav>
+    </div>
+    <aside class="tool-notes" aria-label="Tools in this configuration"><div class="note-tab">From this configuration</div><div class="note-heading"><h2>Tools I use</h2><span class="note-mark" aria-hidden="true">m</span></div>
+      <dl><div><dt>Terminal</dt><dd>Rex</dd></div><div><dt>Shell</dt><dd>zsh + Starship</dd></div><div><dt>History</dt><dd>Atuin</dd></div><div><dt>Editor</dt><dd>Neovim</dd></div><div><dt>Git diffs</dt><dd>Delta</dd></div><div><dt>Packages</dt><dd>Nix + Homebrew</dd></div></dl>
+      <a class="note-source" href={`${base}files.html`}><span>Configuration files</span><code>home.nix<br />darwin.nix<br />config/</code><span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+  <nav class="more-guides" aria-label="More guides"><h2>More to explore</h2><div>{more.map(guide => <a href={guide.url}><strong>{guide.title} <span aria-hidden="true">→</span></strong><small>{guide.summary}</small></a>)}</div></nav>
+  <div class="home-context"><span id="what-is-reproducible"></span><Content /></div>
+</Handbook>

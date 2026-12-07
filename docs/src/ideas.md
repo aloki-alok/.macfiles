@@ -2,7 +2,7 @@
 Daily friction → small trial → verify on this Mac → keep or remove
 ```
 
-# Ideas worth trying
+# Ideas
 
 These are proposals, not installed additions. Maintenance was checked on 24 November 2026. Reliability still needs a trial on this Mac.
 
@@ -18,7 +18,7 @@ These are proposals, not installed additions. Maintenance was checked on 24 Nove
 
 [Isabel's dotfiles](https://github.com/isabelroses/dotfiles) inspired the documentation split and explicit ownership. Her [Mac window notes](https://github.com/isabelroses/dotfiles/blob/main/docs/src/content/docs/design/window-manager.md) say she usually uses no window manager on macOS.
 
-Her documentation uses [Astro Starlight](https://github.com/isabelroses/dotfiles/blob/main/docs/astro.config.ts). This smaller handbook uses [mdBook](https://rust-lang.github.io/mdBook/), already packaged in our locked Nix input. It provides search and themes without adding a JavaScript dependency tree.
+Her documentation uses [Astro Starlight](https://github.com/isabelroses/dotfiles/blob/main/docs/astro.config.ts). This handbook uses Astro with its own layout. The [handbook guide](handbook.md) covers the build and publishing workflow.
 
 Her [Lethe](https://github.com/isabelroses/lethe) records Nix deployment history. Its README focuses on NixOS, and the repository metadata has no declared license. Verify licensing and macOS support before adopting it.
 

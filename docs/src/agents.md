@@ -3,7 +3,9 @@ Rex   → coding sessions → Kage Stack playbooks and checks
 Kage  → connected tasks → coding sessions
 ```
 
-# Kage and Kage Stack
+# Agent tools
+
+Connect coding agents to Rex, Kage and Kage Stack.
 
 Kage connects tasks from Slack, WhatsApp, email, calls, meetings, the browser and jobs. Kage Stack supplies playbooks and code checks. Rex is the everyday terminal around coding sessions. Herdr remains an optional workspace for its agent layouts.
 

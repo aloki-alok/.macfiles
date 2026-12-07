@@ -1,0 +1,12 @@
+---
+import Handbook from '../layouts/Handbook.astro';
+import files from '../../.generated/files.json';
+---
+<Handbook id="files" title="Files" description="Every tracked file in this repo, with a link to its source on GitHub.">
+  <p>The Nix files install tools, link app settings and apply macOS preferences. The guides explain how to use them.</p>
+  <div class="file-filter" hidden><label for="file-query">Find a file</label><input id="file-query" type="search" placeholder="Try rex, nvim or home.nix" autocomplete="off" /><p id="file-status" role="status"></p></div>
+  <ul class="file-list">{files.map(file => <li data-file={file.path.toLowerCase()}><a href={file.url}><code>{file.path}</code><span>{file.group} ↗</span></a></li>)}</ul>
+  <h2>Keep a separate backup</h2>
+  <p>Private overrides, signing keys, credentials, agent skills and app sessions stay outside this public repo. Restore those through your machine backup and each tool's setup guide.</p>
+  <p><a href="/.macfiles/setup.html">Set up a Mac</a> · <a href="/.macfiles/recovery.html">Recovery and backup limits</a></p>
+</Handbook>

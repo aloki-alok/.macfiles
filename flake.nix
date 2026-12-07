@@ -45,30 +45,24 @@
             pname = "macfiles-docs-site";
             version = "1";
             src = ./docs;
-            npmDepsHash = "sha256-WvaMJLcJ0xv6V2rp2564hYYBNpg7/0GAoqQ0A3lT+Yg=";
+            npmDepsHash = "sha256-FEdRU255TS5yMkngb4wK38v4TXs8LmnnUtunrGOPO2I=";
             npmFlags = [ "--ignore-scripts" ];
             ASTRO_TELEMETRY_DISABLED = "1";
+            MACFILES_SOURCE_FILES = docsPkgs.writeText "macfiles-source-files.json" (
+              builtins.toJSON (
+                map (file: nixpkgs.lib.removePrefix "${self}/" (toString file)) (
+                  nixpkgs.lib.filesystem.listFilesRecursive self
+                )
+              )
+            );
+            preBuild = "npm test";
             installPhase = ''
               mkdir -p "$out"
               cp -R dist/. "$out/"
             '';
           };
 
-          docs = docsPkgs.stdenvNoCC.mkDerivation {
-            pname = "macfiles-handbook";
-            version = "1";
-            src = ./docs;
-            nativeBuildInputs = [ docsPkgs.mdbook ];
-            buildPhase = "mdbook build";
-            installPhase = ''
-              mkdir -p "$out"
-              cp -R book/. "$out/"
-              mkdir -p "$out/v/docs"
-              cp -R ${self.packages.${system}.docs-site}/. "$out/v/docs/"
-              substituteInPlace "$out"/book-*.js \
-                --replace-fail 'window.onunload = function() { };' ""
-            '';
-          };
+          docs = self.packages.${system}.docs-site;
         }
       );
 

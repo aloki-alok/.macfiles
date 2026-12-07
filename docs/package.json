@@ -4,12 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "test": "node --test site/handbook-data.test.mjs",
     "prepare-docs": "node site/prepare-docs.mjs",
-    "build": "npm run prepare-docs && astro build",
+    "build": "npm run prepare-docs && astro build && node site/finish-build.mjs",
     "dev": "npm run prepare-docs && astro dev"
   },
   "dependencies": {
-    "@astrojs/starlight": "0.43.1",
     "astro": "7.4.13"
   }
 }

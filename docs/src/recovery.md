@@ -2,7 +2,9 @@
 Broken change → identify owner → restore source → apply → verify
 ```
 
-# Recover a working setup
+# Recovery
+
+Restore the affected source file, apply its owning layer and check the app again.
 
 1. Inspect the working tree and recent commits:
 

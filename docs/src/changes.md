@@ -1,46 +1,71 @@
-```text
-Edit → stage new files → check → build → review → switch
-```
+# Updates
 
-# Change and update the setup
+Edit the owning file, check the configuration, then build and apply the layer you changed.
 
-1. Edit the owning file from [Who owns each setting](structure.md).
-2. Stage new files so the flake can see them.
-3. Format Nix and run the checks from the repo:
+## Edit and check
+
+1. Find the owning file in [Configuration](structure.md).
+2. Edit the source. Stage new files so the flake can see them.
+3. From the repo, format Nix and run the checks:
 
    ```sh
    nix fmt
    nix flake check
    ```
 
-4. Build the layer you changed:
-
-   ```sh
-   nix build .#homeConfigurations.ryu.activationPackage
-   nix build .#darwinConfigurations.maccy.system
-   ```
-
-5. Review the side-by-side diff in Rex, then apply the changed layer:
-
-   ```sh
-   git diff
-   git diff --staged
-   nh home switch
-   sudo darwin-rebuild switch --flake ~/.macfiles#maccy
-   ```
-
-6. Verify the changed app and commit the configuration.
-
 Add CLI packages to `home.packages` in `home.nix`. Add GUI apps and cask fonts to `homebrew.casks` in `darwin.nix`. Keep one installer per tool.
 
-To update Nix packages, run this before the checks:
+## Update Nix packages
+
+For a package update, run this before the checks:
 
 ```sh
 nix flake update --flake ~/.macfiles
 ```
 
-Apply both layers when both changed. Homebrew apps, Herdr and zinit plugins have separate release lifecycles. A Nix lock update does not pin their versions.
+A lockfile update can affect both layers. Build and apply both after updating the lockfile. For configuration edits, apply the layer you changed.
+
+## Build the changed layer
+
+For Home Manager:
+
+```sh
+nix build ~/.macfiles#homeConfigurations.ryu.activationPackage
+```
+
+For nix-darwin:
+
+```sh
+nix build ~/.macfiles#darwinConfigurations.maccy.system
+```
+
+## Review and apply
+
+Review both unstaged and staged changes in Rex:
+
+```sh
+git diff
+git diff --staged
+```
+
+Apply Home Manager changes:
+
+```sh
+nh home switch
+```
+
+Apply nix-darwin changes:
+
+```sh
+sudo darwin-rebuild switch --flake ~/.macfiles#maccy
+```
 
 Homebrew activation removes unlisted formulae, casks and taps. Review `darwin.nix` before any system switch.
+
+## Verify the change
+
+Open the affected app and check the workflow you changed. Commit the working configuration. Use [Recovery](recovery.md) if a change breaks the setup.
+
+Homebrew apps, Herdr and zinit plugins have separate release lifecycles. A Nix lock update does not pin their versions.
 
 `home.stateVersion` and `system.stateVersion` select compatibility defaults. Keep them unchanged during package updates.

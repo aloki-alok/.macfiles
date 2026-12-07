@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import { guides } from '../navigation.mjs';
+import { base, repository } from '../handbook-data.mjs';
+import files from '../../.generated/files.json';
+import '../styles.css';
+
+const { id, title, description, headings = [] } = Astro.props;
+const home = id === 'index';
+const guide = guides.find(guide => guide.id === id);
+const next = guides[(guides.findIndex(guide => guide.id === id) + 1) % guides.length];
+const entries = await getCollection('docs');
+for (const entry of entries) {
+  if (!guides.some(guide => guide.id === entry.id)) throw new Error(`Add ${entry.id} to navigation.mjs`);
+}
+for (const guide of guides.filter(guide => guide.id !== 'files')) {
+  if (!entries.some(entry => entry.id === guide.id)) throw new Error(`Missing guide: ${guide.id}`);
+}
+const searchIndex = [
+  ...guides.map(guide => {
+    const entry = entries.find(entry => entry.id === guide.id);
+    return { title: guide.title, url: guide.url, kind: 'Guide', text: `${guide.summary} ${entry?.data.description ?? ''} ${entry?.body ?? ''}` };
+  }),
+  ...files.map(file => ({ title: file.path, url: file.url, kind: file.group, text: file.group })),
+];
+const canonical = new URL(guide?.url ?? `${base}404.html`, Astro.site);
+const pageTitle = home ? ".macfiles: Alok's Mac handbook" : `${title} | .macfiles`;
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Alok Ranjan" />
+    {id === '404' && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}favicon.png`} type="image/png" />
+    <link rel="preload" href={`${base}fonts/GeistPixel-Square.woff2`} as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(`${base}social.png`, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The .macfiles wordmark in lime pixel lettering on a cobalt cover." />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('macfiles-theme');
+        document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+      } catch {}
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: '.macfiles', url: new URL(base, Astro.site), author: { '@type': 'Person', '@id': 'https://alokranjan.me/#person', name: 'Alok Ranjan', url: 'https://alokranjan.me/' } })} />
+  </head>
+  <body class:list={{ 'is-home': home, 'is-missing': id === '404' }}>
+    <a class="skip" href="#article">Skip to the guide</a>
+    <div class="site">
+      <header class="masthead">
+        <a href={base} class="identity" aria-label=".macfiles home"><span class="identity-mark cast-mark" aria-hidden="true"><span>m</span><span class="cast-shadow">m</span></span><span class="identity-word">.macfiles<span class="identity-detail">Alok's Mac handbook</span></span></a>
+        <button class="search-trigger" aria-label="Search guides and files" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span><kbd>⌘ K</kbd></button>
+        <button class="menu-button" aria-expanded="false" aria-controls="chapters" hidden>Guides</button>
+        <button class="theme-button" aria-label="Switch to light mode" hidden><span class="theme-symbol" aria-hidden="true">◐</span><span class="theme-label">Light mode</span></button>
+        <noscript><a class="no-script-guides" href={`${base}#guides`}>Guides</a></noscript>
+      </header>
+      {home && <section class="cover" aria-label=".macfiles, personal Mac configuration">
+        <div class="cover-meta"><span>Personal Mac configuration</span><span>Alok Ranjan</span></div>
+        <div class="cover-word" aria-hidden="true"><span>.macfiles</span><span class="cover-shadow">.macfiles</span></div>
+        <div class="cover-baseline"><p>Apps, tools and settings<br />for my Mac.</p><span>nix-darwin + Home Manager</span></div>
+        <div class="cover-notch" aria-hidden="true"></div>
+      </section>}
+      <div class="page-layout">
+        <nav class="chapters" id="chapters" aria-label="Handbook chapters">
+          <div class="chapter-label">The handbook</div>
+          {guides.map(guide => <a href={guide.url} aria-current={guide.id === id ? 'page' : undefined}>{guide.title}</a>)}
+        </nav>
+        <main id="article" tabindex="-1">
+          <header class="article-header"><h1 id={guide?.legacyId}>{title}</h1><p class="lead">{description}</p></header>
+          <div class="article-body"><slot /></div>
+          {id !== '404' && <footer class="article-footer"><a href={next.url}>Next: {next.title} <span aria-hidden="true">→</span></a></footer>}
+        </main>
+        <aside class="page-aside" aria-label="Guide details">
+          {headings.length > 0 && <div class="aside-section"><span class="eyebrow">In this guide</span><nav aria-label="On this page">{headings.filter(heading => heading.depth === 2).map(heading => <a href={`#${heading.slug}`}>{heading.text}</a>)}</nav></div>}
+          <div class="aside-section source-note"><span class="eyebrow">Source files</span>
+            {guide?.sources?.map(path => <a href={`${repository}/blob/main/${path}`}><code>{path}</code></a>)}
+            {id !== 'files' && <a href={`${base}files.html`}>Browse all files <span aria-hidden="true">→</span></a>}
+            {entries.some(entry => entry.id === id) && <a href={`${repository}/blob/main/docs/src/${id}.md`}>Read the Markdown ↗</a>}
+          </div>
+        </aside>
+      </div>
+      <footer class="site-footer"><a href="https://alokranjan.me/">Alok Ranjan</a><a href={repository}>GitHub ↗</a></footer>
+    </div>
+    <dialog id="search-dialog" aria-label="Find a guide or file"><div class="search-heading"><label for="search-input">Find a guide or file</label><button class="close-search" aria-label="Close search">Esc</button></div><input id="search-input" type="search" placeholder="Search guides, commands or files…" autocomplete="off" /><div id="search-results"></div><p class="search-hint" role="status" id="search-status"></p><p class="search-hint">↑ ↓ to move · Enter to open · Esc to close</p></dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex).replace(/</g, '\u003c')} />
+    <script src="../client.js"></script>
+  </body>
+</html>

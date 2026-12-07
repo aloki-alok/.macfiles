@@ -1,10 +1,12 @@
-# Set up a Mac
+# Setup
 
 Install the configuration on an Apple silicon Mac. The saved user is `ryu` and the saved hostname is `maccy`.
 
 ## Check the machine-specific settings
 
 Review `home.nix`, `darwin.nix` and the output names in `flake.nix`. If the user or host differs, update all three before applying either layer.
+
+Use your replacement output names in the commands below if you change `ryu` or `maccy`.
 
 On a fresh Mac, remove the `ryu/kana-local` tap and replace its cask with `aloki-alok/tap/kana`. The local tap exists only on the original Mac.
 

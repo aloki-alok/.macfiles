@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import Handbook from '../layouts/Handbook.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('docs');
+  return entries.filter(entry => entry.id !== 'index').map(entry => ({ params: { guide: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<Handbook id={entry.id} title={entry.data.title} description={entry.data.description} headings={headings}>
+  <Content />
+</Handbook>

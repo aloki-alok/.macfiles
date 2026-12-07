@@ -1,30 +1,21 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { prepareGuide, fileCatalog } from './handbook-data.mjs';
 
 const source = new URL('../src/', import.meta.url);
 const destination = new URL('../.generated/docs/', import.meta.url);
-const base = '/.macfiles/v/docs/';
+const names = (await readdir(source)).filter(name => name.endsWith('.md') && name !== 'SUMMARY.md').sort();
+const known = new Set(names.map(name => name.slice(0, -3)));
 
 await rm(destination, { recursive: true, force: true });
 await mkdir(destination, { recursive: true });
 
-for (const name of (await readdir(source)).filter(name => name.endsWith('.md') && name !== 'SUMMARY.md')) {
-  const text = await readFile(new URL(name, source), 'utf8');
-  const heading = text.match(/^# (.+)$/m);
-  if (!heading) throw new Error(`${name} needs a page title`);
-  const title = heading[1];
-  const afterTitle = text.slice(heading.index + heading[0].length).trimStart();
-  const description = afterTitle.split('\n\n')[0].replace(/[`*]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
-  const content = text.replace(heading[0], '').replace(/^```text\n[\s\S]*?```\n+/, '');
-  const links = content.replace(/\]\((\w+)\.md(#[^)]*)?\)/g, (_, file, hash = '') => `](${base}${file === 'index' ? '' : `${file}/`}${hash})`);
-  const frontmatter = [
-    '---',
-    `title: ${JSON.stringify(title)}`,
-    `description: ${JSON.stringify(description)}`,
-    `editUrl: ${JSON.stringify(`https://github.com/aloki-alok/.macfiles/edit/main/docs/src/${name}`)}`,
-    '---',
-    '',
-  ].join('\n');
-  await writeFile(new URL(name, destination), frontmatter + links.trim() + '\n');
+for (const name of names) {
+  const { title, description, content } = prepareGuide(name.slice(0, -3), await readFile(new URL(name, source), 'utf8'), known);
+  await writeFile(new URL(name, destination), `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\n---\n\n${content}`);
 }
 
-await writeFile(new URL('404.md', destination), '---\ntitle: Page not found\ndescription: Find the setup guide or return to the Mac handbook.\npagefind: false\n---\n\nThis page has moved or does not exist. [Return to the handbook](/.macfiles/v/docs/) or search for a topic.\n');
+const paths = process.env.MACFILES_SOURCE_FILES
+  ? JSON.parse(await readFile(process.env.MACFILES_SOURCE_FILES, 'utf8'))
+  : execFileSync('git', ['ls-files', '-z'], { cwd: new URL('../../', import.meta.url), encoding: 'utf8' }).split('\0').filter(Boolean);
+await writeFile(new URL('../.generated/files.json', import.meta.url), JSON.stringify(fileCatalog(paths)));

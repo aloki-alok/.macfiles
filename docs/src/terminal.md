@@ -3,9 +3,11 @@ Rex → zsh → tools
     ╲ persistent sessions, tabs and panes
 ```
 
-# Use Rex and the shell
+# Terminal
 
-Rex is the everyday terminal. Open it from the Dock, or select a folder in Finder and choose Quick Actions → Open in Rex. Rex manages persistent sessions, tabs and panes. Herdr, iTerm2 and tmux remain available.
+Rex is the everyday terminal, with persistent sessions, tabs and panes.
+
+Open Rex from the Dock, or select a folder in Finder and choose Quick Actions → Open in Rex. Herdr, iTerm2 and tmux remain available.
 
 Homebrew installs Rex through `darwin.nix`, including the `rex` CLI and shell completions. The same file stores terminal preferences and Dock placement. Home Manager installs the Finder action from `config/rex/`.
 

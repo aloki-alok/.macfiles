@@ -1,10 +1,10 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { docsSchema } from '@astrojs/starlight/schema';
+import { z } from 'astro/zod';
 
 export const collections = {
   docs: defineCollection({
-    loader: glob({ pattern: '**/*.md', base: './.generated/docs' }),
-    schema: docsSchema(),
+    loader: glob({ pattern: '*.md', base: './.generated/docs' }),
+    schema: z.object({ title: z.string(), description: z.string() }),
   }),
 };

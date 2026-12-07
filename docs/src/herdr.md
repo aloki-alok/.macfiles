@@ -1,4 +1,4 @@
-# Use Herdr
+# Herdr
 
 Herdr is an optional workspace for the saved agent layouts. [Rex is the everyday terminal](terminal.md).
 
@@ -43,10 +43,10 @@ Settings and keys apply through live links. The other files must remain writable
 
 ## Check a panel change
 
-Run the app's check against the panel you changed:
+Run the app's check against the panel you changed. For example, check the Kage top bar:
 
 ```sh
-herdr-app check config/herdr/mods/<name>
+herdr-app check config/herdr/mods/kage-bar
 ```
 
 Activation preserves existing sessions and window state. [Recovery](recovery.md) covers restoring a broken panel from its source.
