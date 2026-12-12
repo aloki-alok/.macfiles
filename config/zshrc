@@ -40,10 +40,12 @@ setopt INC_APPEND_HISTORY SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS 
 
 # --------------------------------------------------------- completion
 autoload -Uz compinit
-if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
-  compinit
-else
-  compinit -C
+completion_paths=$(print -rl -- "$fpath[@]" | /usr/bin/cksum)
+compinit -d "${ZDOTDIR:-$HOME}/.zcompdump-$ZSH_VERSION-${completion_paths%% *}"
+unset completion_paths
+if [[ -n $NOSYSZSHRC ]]; then
+  autoload -Uz bashcompinit && bashcompinit
+  zinit cdreplay -q
 fi
 
 export LS_COLORS="$(vivid generate tokyonight-night 2>/dev/null)"
@@ -106,6 +108,7 @@ bindkey '\ef' forward-word
 
 # ------------------------------------------------------------- prompt
 eval "$(starship init zsh)"
+[[ -n $REX_BLOCK && -r ~/.config/rex/ryu.zsh ]] && source ~/.config/rex/ryu.zsh
 
 # ------------------------------------------------------------ aliases
 alias ..='cd ..'

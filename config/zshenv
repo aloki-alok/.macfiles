@@ -1,0 +1,5 @@
+if [[ -o interactive && -n $REX_BLOCK && -L /etc/zshrc && ! -e /etc/zshrc.local && -r ~/.zshrc ]]; then
+  NOSYSZSHRC=1
+  setopt HIST_IGNORE_DUPS HIST_FCNTL_LOCK PROMPT_SP
+  autoload -Uz promptinit && promptinit
+fi

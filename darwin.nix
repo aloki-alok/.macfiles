@@ -16,7 +16,7 @@
   # Values match what this Mac already had, so the first switch changes nothing.
   system.defaults = {
     CustomUserPreferences."com.superlogical.rex" = {
-      "Workspace.terminalFontName" = "Hack Nerd Font Mono";
+      "Workspace.terminalFontName" = "JetBrains Mono";
       "Workspace.terminalFontPointSize" = 16.0;
       "Workspace.terminalCursorStyle" = "block";
       "Workspace.terminalSmoothScrolling" = false;

@@ -190,6 +190,7 @@ in
   };
 
   home.file = itermProfiles // {
+    ".zshenv".source = link "zshenv";
     ".zshrc".source = link "zshrc";
     ".hushlogin".text = "";
     ".warp/settings.toml".source = link "warp/settings.toml";
@@ -197,6 +198,9 @@ in
   };
 
   xdg.configFile = {
+    "rex/init.lua".source = link "rex/init.lua";
+    "rex/ryu.zsh".source = link "rex/ryu.zsh";
+    "rex/starship.toml".source = link "rex/starship.toml";
     "nvim".source = link "nvim";
     "starship.toml".source = link "starship.toml";
     "zed/settings.json".source = link "zed/settings.json";
