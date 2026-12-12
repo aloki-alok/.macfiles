@@ -47,6 +47,16 @@ rex.bind("alt+cmd+right", "pane.send_key", { key = "alt+l" })
 rex.bind("shift+enter", "pane.send_key", { key = "alt+enter" })
 rex.bind("ctrl+b>z", "pane.zoom")
 rex.action{
+  name = "sakura_sidebar",
+  title = "Import Sakura for the sidebar and tabs",
+  run = function()
+    rex.client.queue("client.setting.interface.appearance.scheme", { value = "dark" })
+    rex.client.queue("client.theme.import", { path = os.getenv("HOME") .. "/.macfiles/config/rex/Sakura" })
+    rex.client.queue("client.setting.interface.appearance.tint", { value = true })
+    rex.client.queue("client.setting.interface.tabs.shell_icon_theme", { value = "theme_accent" })
+  end,
+}
+rex.action{
   name = "ryu_sakura",
   title = "Apply Sakura font and spacing",
   run = function()
