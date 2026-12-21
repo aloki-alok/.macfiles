@@ -149,6 +149,14 @@ in
         condition = "gitdir:~/projects/";
         path = "~/.gitconfig-personal";
       }
+      {
+        condition = "gitdir:~/oss/";
+        path = "~/.gitconfig-personal";
+      }
+      {
+        condition = "gitdir:~/side-projects/";
+        path = "~/.gitconfig-personal";
+      }
     ];
     settings = {
       user.name = "aloki-alok";
