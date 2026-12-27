@@ -73,6 +73,7 @@ in
     cmake
     meson
     automake
+    just
     uncrustify
     tree-sitter
     # git and release
