@@ -74,3 +74,11 @@ rex.action{
   end,
 }
 rex.bind("ctrl+b>m", "ryu_sakura")
+rex.action{
+  name = "ryu_openmono",
+  title = "Use OpenMono, the font of the Blood website",
+  run = function()
+    rex.client.queue("client.setting.terminal.typography.font", { value = "OpenMono Nerd" })
+  end,
+}
+rex.bind("ctrl+b>o", "ryu_openmono")
