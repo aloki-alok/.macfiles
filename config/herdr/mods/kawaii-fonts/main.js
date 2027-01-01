@@ -3,6 +3,7 @@ import { h_flex, v_flex } from "gpui-base";
 import { theme, settings, layout, run, props, closeOverlay } from "herdr";
 
 const FONTS = [
+  { name: "OpenMono", family: "OpenMono Nerd", mood: "The font of the Blood website, with terminal icons." },
   { name: "JetBrains Mono", family: "JetBrainsMono Nerd Font Mono", mood: "Open letters and clear punctuation for code." },
   { name: "Maple Mono", family: "Maple Mono NF", mood: "Round and soft, with a little bounce." },
   { name: "Departure Mono", family: "DepartureMono Nerd Font Mono", mood: "Pixel arcade with sharp square shapes." },

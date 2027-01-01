@@ -580,7 +580,7 @@
         "Alpha Component" : 1,
         "Green Component" : 0.63921568627450975
       },
-      "Normal Font" : "ComicShannsMonoNFM 16",
+      "Normal Font" : "OpenMonoNerd-Regular 16",
       "Ansi 1 Color (Light)" : {
         "Red Component" : 0.8784313725490196,
         "Color Space" : "sRGB",

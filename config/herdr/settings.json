@@ -3,7 +3,7 @@
   "sounds": {
     "enabled": false
   },
-  "font": "AnthropicMonoWeb Nerd Font",
+  "font": "OpenMono Nerd",
   "font_size": 16,
   "font_weight": 400,
   "font_ligatures": false,

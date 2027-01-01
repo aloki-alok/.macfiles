@@ -36,7 +36,7 @@ vim.o.inccommand = "split"     -- Preview :s replacements as you type them
 vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
 -- GUI font, for Neovide / VimR. Terminal Neovim inherits iTerm2's Hack Nerd
 -- Font Mono 16, so this only bites in a GUI.
-vim.o.guifont = "Hack Nerd Font Mono:h16"
+vim.o.guifont = "OpenMono Nerd:h16"
 
 -- Prose still wraps.
 vim.api.nvim_create_autocmd("FileType", {

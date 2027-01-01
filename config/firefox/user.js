@@ -13,7 +13,7 @@ user_pref("browser.theme.toolbar-theme", 0);
 // Anthropic fonts as defaults, a bit larger. Minimum size also lifts sites that hard-code tiny px text.
 user_pref("font.name.sans-serif.x-western", "Anthropic Sans Web");
 user_pref("font.name.serif.x-western", "Anthropic Sans Web");
-user_pref("font.name.monospace.x-western", "AnthropicMonoWeb Nerd Font");
+user_pref("font.name.monospace.x-western", "OpenMono Nerd");
 user_pref("font.size.variable.x-western", 20);
 user_pref("font.size.monospace.x-western", 16);
 user_pref("font.minimum-size.x-western", 14);

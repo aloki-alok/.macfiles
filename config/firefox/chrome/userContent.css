@@ -10,7 +10,7 @@
   }
 
   :where(code, pre, kbd, samp) {
-    font-family: "AnthropicMonoWeb Nerd Font", monospace !important;
+    font-family: "OpenMono Nerd", monospace !important;
   }
 }
 

@@ -1,7 +1,7 @@
 [appearance]
 
 [appearance.text]
-font_name = "JetBrainsMono NFM"
+font_name = "OpenMono Nerd"
 font_size = 18
 font_weight = "normal"
 line_height_ratio = 1.15

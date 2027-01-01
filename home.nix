@@ -9,10 +9,25 @@ let
   # Live link into config/: edits apply at once, no rebuild.
   link = path: config.lib.file.mkOutOfStoreSymlink "${repo}/config/${path}";
 
+  openMono = lib.mapAttrsToList (
+    name: hash:
+    pkgs.fetchzip {
+      url = "https://github.com/anomalyco/openmono/releases/download/v1.002/${name}-1.002.zip";
+      inherit hash;
+    }
+  ) {
+    OpenMono = "sha256-skOi9TO/milD838zRx8hiMFm1ZL0ScJJb6S8t26/llw=";
+    OpenMonoKinky = "sha256-uyUlHDuGX+RCeW9IQc/fVztIaYvToqnfnwLmoZ0vlf0=";
+    OpenMonoNerd = "sha256-5XKNdtEeVDp7WaiW2OK2cNtpyLNQMzERfohdB0RrL+k=";
+  };
+
   personalFonts = pkgs.runCommand "personal-fonts" { } ''
     mkdir -p "$out/share/fonts/truetype" "$out/share/fonts/opentype"
     cp ${./fonts}/*.ttf "$out/share/fonts/truetype/"
     cp ${./fonts}/*.otf "$out/share/fonts/opentype/"
+    for release in ${toString openMono}; do
+      cp "$release"/ttf/*.ttf "$out/share/fonts/truetype/"
+    done
   '';
 
   itermProfiles = lib.mapAttrs' (
